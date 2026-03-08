@@ -1,0 +1,52 @@
+generator client {
+ provider = "prisma-client-js"
+}
+
+datasource db {
+ provider = "postgresql"
+ url      = env("DATABASE_URL")
+}
+
+model Product {
+ id          Int      @id @default(autoincrement())
+ name        String
+ description String
+ category    String
+ subcategory String
+ tags        String[]
+ filters     String[]
+ imageUrl    String?
+ productUrl  String?
+ createdAt   DateTime @default(now())
+}
+
+model Proposal {
+ id            Int      @id @default(autoincrement())
+ budget        Int
+ products      Json
+ impactSummary String
+ createdAt     DateTime @default(now())
+}
+
+model AILog {
+ id        Int      @id @default(autoincrement())
+ module    String
+ prompt    String
+ response  String
+ createdAt DateTime @default(now())
+}
+
+model Order {
+  id        Int      @id @default(autoincrement())
+  orderId   String   @unique
+  status    String
+  createdAt DateTime @default(now())
+}
+
+model Conversation {
+  id        Int      @id @default(autoincrement())
+  phone     String
+  message   String
+  reply     String
+  createdAt DateTime @default(now())
+}
